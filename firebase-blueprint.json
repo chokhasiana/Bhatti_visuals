@@ -1,0 +1,231 @@
+{
+  "entities": {
+    "SiteData": {
+      "title": "Site Data",
+      "description": "The complete configuration and content for the website.",
+      "type": "object",
+      "properties": {
+        "hero": {
+          "type": "object",
+          "properties": {
+            "title": { "type": "string" },
+            "subtitle": { "type": "string" },
+            "description": { "type": "string" },
+            "backgroundImage": { "type": "string" },
+            "ctaText": { "type": "string" }
+          }
+        },
+        "projects": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": { "type": "string" },
+              "title": { "type": "string" },
+              "category": { "type": "string" },
+              "imageUrl": { "type": "string" },
+              "description": { "type": "string" }
+            }
+          }
+        },
+        "portfolio": {
+          "type": "object",
+          "properties": {
+            "title": { "type": "string" },
+            "subtitle": { "type": "string" },
+            "description": { "type": "string" }
+          }
+        },
+        "services": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": { "type": "string" },
+              "title": { "type": "string" },
+              "description": { "type": "string" },
+              "icon": { "type": "string" }
+            }
+          }
+        },
+        "servicesHeader": {
+          "type": "object",
+          "properties": {
+            "title": { "type": "string" },
+            "subtitle": { "type": "string" }
+          }
+        },
+        "socialLinks": {
+          "type": "object",
+          "properties": {
+            "instagram": { "type": "string" },
+            "twitter": { "type": "string" },
+            "linkedin": { "type": "string" }
+          }
+        },
+        "branding": {
+          "type": "object",
+          "properties": {
+            "sinceYear": { "type": "string" },
+            "studioName": { "type": "string" }
+          }
+        },
+        "styles": {
+          "type": "object",
+          "properties": {
+            "backgroundColor": { "type": "string" },
+            "accentColor": { "type": "string" }
+          }
+        },
+        "philosophy": {
+          "type": "object",
+          "properties": {
+            "title": { "type": "string" },
+            "quote": { "type": "string" }
+          }
+        },
+        "contact": {
+          "type": "object",
+          "properties": {
+            "title": { "type": "string" },
+            "description": { "type": "string" },
+            "email": { "type": "string" },
+            "address": { "type": "string" },
+            "phone": { "type": "string" }
+          }
+        },
+        "digiMuse": {
+          "type": "object",
+          "properties": {
+            "title": { "type": "string" },
+            "subtitle": { "type": "string" },
+            "description": { "type": "string" },
+            "ambassadors": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "id": { "type": "string" },
+                  "name": { "type": "string" },
+                  "role": { "type": "string" },
+                  "imageUrl": { "type": "string" },
+                  "description": { "type": "string" },
+                  "pricing": { "type": "string" }
+                }
+              }
+            }
+          }
+        },
+        "pricing": {
+          "type": "object",
+          "properties": {
+            "title": { "type": "string" },
+            "subtitle": { "type": "string" },
+            "description": { "type": "string" },
+            "plans": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "id": { "type": "string" },
+                  "name": { "type": "string" },
+                  "price": { "type": "string" },
+                  "description": { "type": "string" },
+                  "features": { "type": "array", "items": { "type": "string" } }
+                }
+              }
+            }
+          }
+        },
+        "workflow": {
+          "type": "object",
+          "properties": {
+            "title": { "type": "string" },
+            "subtitle": { "type": "string" },
+            "steps": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "id": { "type": "string" },
+                  "title": { "type": "string" },
+                  "description": { "type": "string" },
+                  "icon": { "type": "string" }
+                }
+              }
+            }
+          }
+        },
+        "paymentPolicy": {
+          "type": "object",
+          "properties": {
+            "title": { "type": "string" },
+            "subtitle": { "type": "string" },
+            "content": { "type": "string" }
+          }
+        },
+        "chatConfig": {
+          "type": "object",
+          "properties": {
+            "enabled": { "type": "boolean" },
+            "isOnline": { "type": "boolean" },
+            "welcomeMessage": { "type": "string" }
+          }
+        }
+      }
+    },
+    "ChatSession": {
+      "title": "Chat Session",
+      "description": "A session for a live chat with a visitor.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "visitorId": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "lastMessageAt": { "type": "string", "format": "date-time" },
+        "status": { "type": "string", "enum": ["active", "closed"] }
+      }
+    },
+    "ChatMessage": {
+      "title": "Chat Message",
+      "description": "A single message in a chat session.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "sessionId": { "type": "string" },
+        "senderId": { "type": "string" },
+        "senderType": { "type": "string", "enum": ["visitor", "admin"] },
+        "text": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      }
+    },
+    "Presence": {
+      "title": "Presence",
+      "description": "Tracks the online status of a user.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "lastSeen": { "type": "string", "format": "date-time" },
+        "status": { "type": "string", "enum": ["online", "offline"] }
+      }
+    }
+  },
+  "firestore": {
+    "site/data": {
+      "schema": "SiteData",
+      "description": "The single source of truth for the site content."
+    },
+    "chats/{sessionId}": {
+      "schema": "ChatSession",
+      "description": "A chat session document."
+    },
+    "chats/{sessionId}/messages/{messageId}": {
+      "schema": "ChatMessage",
+      "description": "A message within a chat session."
+    },
+    "presence/{userId}": {
+      "schema": "Presence",
+      "description": "Presence information for a user."
+    }
+  }
+}
